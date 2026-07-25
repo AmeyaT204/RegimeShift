@@ -10,9 +10,9 @@ into the future.
 ## Why I made these choices
 
 **Why 3 regimes and not more?**
-I initially thought about doing 4-5 states, but when I tried it the extra
-states just ended up being near-copies of "Bear" with barely different
-volatility - not enough separation to actually justify treating them
+I initially thought about doing 4or 5 states, but when I tried it the extra
+states just ended up being near copies of "Bear" with barely different
+volatility, not enough separation to actually justify treating them
 differently in the optimizer. 3 states (calm, falling, crisis) is the point
 where the clusters are actually distinct and each one maps to a portfolio
 decision that makes sense.
@@ -21,12 +21,12 @@ decision that makes sense.
 These are basically the two things that tell you "is the market going
 somewhere" and "is it doing that calmly or violently." I used three window
 lengths (1 week, 1 month, 1 quarter) because a single window either reacts too
-fast to noise or too slow to catch an actual shift - using all three lets the
+fast to noise or too slow to catch an actual shift, using all three lets the
 HMM see both. Also threw in India VIX since it's a more direct fear gauge than
 realized volatility, which always lags a bit behind what's actually happening.
 
 **Why a Gaussian HMM specifically?**
-The regime itself isn't something you can observe directly - you only see
+The regime itself isn't something you can observe directly, you only see
 prices and have to infer the hidden state behind them, which is literally the
 textbook use case for an HMM. Went with Gaussian emissions because with this
 few features and this much data, anything more complex felt like overfitting
@@ -35,7 +35,7 @@ for no real benefit.
 **Why walk-forward instead of one train/test split?**
 A single split can just get lucky (or unlucky) depending on which chunk of
 history you happen to test on. Walk-forward keeps re-fitting on an expanding
-window and only ever tests on data that comes after - it's slower to set up
+window and only ever tests on data that comes after, it's slower to set up
 but it's basically the only way to actually trust that the backtest isn't
 leaking future info into training, which was the whole point of this project.
 
